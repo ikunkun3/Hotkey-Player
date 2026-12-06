@@ -1,0 +1,238 @@
+:root {
+  --titlebar-h: 32px;
+  --sidebar-w: 200px;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+}
+
+.app-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--el-bg-color);
+  color: var(--el-text-color-primary);
+  border: 1px solid var(--el-border-color);
+}
+
+.titlebar {
+  height: var(--titlebar-h);
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  user-select: none;
+  background: var(--el-bg-color-overlay);
+  border-bottom: 1px solid var(--el-border-color);
+  -webkit-app-region: drag;
+}
+.titlebar .title {
+  flex: 1;
+  font-size: 13px;
+  color: var(--el-text-color-regular);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.titlebar-controls {
+  display: flex;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+.ctl {
+  width: 42px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--el-text-color-regular);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+}
+.ctl svg { width: 15px; height: 15px; }
+.ctl:hover { background: rgba(255, 255, 255, 0.08); }
+.ctl.pin.active { color: var(--el-color-primary); }
+.ctl.close:hover { background: #e81123; color: #fff; }
+
+.body { flex: 1; display: flex; min-height: 0; }
+.sidebar {
+  width: var(--sidebar-w);
+  flex: none;
+  background: var(--el-bg-color);
+  border-right: 1px solid var(--el-border-color);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar .nav { border-right: none; background: transparent; flex: 1; }
+.sidebar .foot { padding: 10px 0; border-top: 1px solid var(--el-border-color); }
+.content { flex: 1; min-width: 0; background: var(--el-bg-color); }
+
+.video-view { height: 100%; display: flex; flex-direction: column; }
+.video-view .urlbar {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--el-border-color);
+}
+.video-view webview { flex: 1; width: 100%; }
+
+.settings-panel { padding: 20px 24px; max-width: 640px; }
+.settings-panel .sec-title {
+  font-size: 13px;
+  color: var(--el-text-color-secondary);
+  margin: 18px 0 8px;
+}
+
+.app-shell.mode-video { border: none; }
+.settings-area {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.settings-area .urlbar {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--el-border-color);
+}
+
+.video-titlebar {
+  flex: none;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  user-select: none;
+  background: rgba(16, 16, 22, 0.55);
+  -webkit-app-region: drag;
+}
+.video-titlebar .title {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.video-titlebar .admin-warn {
+  -webkit-app-region: no-drag;
+  flex: none;
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 18px;
+  color: #ffb020;
+  background: rgba(255, 176, 32, 0.14);
+  border: 1px solid rgba(255, 176, 32, 0.45);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.video-titlebar .admin-warn:hover { background: rgba(255, 176, 32, 0.26); }
+.video-titlebar .admin-ok {
+  flex: none;
+  margin-left: 8px;
+  font-size: 11px;
+  color: #4cd964;
+  white-space: nowrap;
+}
+.vtb-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 12px;
+  -webkit-app-region: no-drag;
+}
+.vtb-window {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.browser-bar {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  background: rgba(16, 16, 22, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.browser-bar .addr { flex: 1; }
+.fctl {
+  -webkit-app-region: no-drag;
+  width: 28px;
+  height: 24px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fctl svg { width: 14px; height: 14px; }
+.fctl:hover { background: rgba(255, 255, 255, 0.16); }
+.fctl.active { color: var(--el-color-primary); }
+.fctl.close:hover { background: #e81123; }
+.fctl.bookmark { gap: 1px; }
+.fctl .caret { width: 8px; height: 8px; }
+.fav-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+.fav-url { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+.fav-del { color: var(--el-text-color-secondary); cursor: pointer; }
+.fav-del:hover { color: #e81123; }
+
+.vtb-restore {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  z-index: 9999;
+  border: none;
+  border-radius: 50%;
+  background: rgba(20, 20, 26, 0.55);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.45;
+  transition: opacity 0.15s;
+  -webkit-app-region: no-drag;
+}
+.vtb-restore:hover { opacity: 1; }
+.vtb-restore svg { width: 12px; height: 12px; }
+
+/* 热键有了结果就说一声，还是原样，不另造一套界面。 */
+.hotkey-feedback {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 10000;
+  max-width: calc(100% - 32px);
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(16, 16, 22, 0.86);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.fade-enter-active, .fade-leave-active { transition: opacity 0.16s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }

@@ -1,0 +1,24 @@
+appId: com.ikunkun3.hotkeyplayer
+productName: Hotkey-Player
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - "**/node_modules/uiohook-napi/**"
+npmRebuild: true
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Hotkey-Player
+  artifactName: ${productName}-${version}.${ext}
